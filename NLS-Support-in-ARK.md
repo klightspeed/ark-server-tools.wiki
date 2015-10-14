@@ -20,6 +20,6 @@ User Interface
 
 The MOTD entry in the Admin Manager allows any character up to `\uFFFF` to be entered.  Characters `\U00010000` and above are replaced with questionmarks on paste.
 
-The `Tab` command entry allows any character up to `\u00FF` to be entered.
+The `Tab` command entry allows any character up to `\u00FF` to be entered.  Characters of `\u0100` and above are stripped on paste.
 
 The font used by the game (e.g. for the broadcast window, chat window, and server browser) apparently doesn't have any characters above `\u00FF` mapped.
