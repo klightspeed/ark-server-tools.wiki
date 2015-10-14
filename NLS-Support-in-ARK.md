@@ -13,7 +13,7 @@ The session name is converted to utf-8, likely by the Steam library.
 RCON protocol
 =============
 
-The ARK server appears to treat the string passed to it in the RCON packets as being ASCII strings, and replaces characters higher than `\u0080` with questionmarks.  This applies to the password as well, and as a result passwords with non-ASCII characters are not accepted.
+The ARK server appears to treat the string passed to it in the RCON packets as being an ASCII string, and replaces characters higher than `\u0080` with questionmarks.  This applies to the password as well, and as a result passwords with non-ASCII characters are not accepted.
 
 User Interface
 ==============
@@ -22,4 +22,4 @@ The MOTD entry in the Admin Manager allows any character up to `\uFFFF` to be en
 
 The `Tab` command entry allows any character up to `\u00FF` to be entered.
 
-The font used by the broadcast window and the chat window apparently doesn't have any characters above `\u00FF` mapped.
+The font used by the game (e.g. for the broadcast window, chat window, and server browser) apparently doesn't have any characters above `\u00FF` mapped.
