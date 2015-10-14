@@ -8,7 +8,7 @@ When the config file is not an UCS2 file, on loading the file the ARK server wil
 Query protocol
 ==============
 
-The session name is converted to utf-8, likely by the Steam library.
+The session name is converted to UTF-8, likely by the Steam library.  It treats the session name as UCS2 and not UTF16, and as a result encodes UTF-8 codepoints for any high/low surrogate pairs.  The steam server browser interprets these as UTF16 high and low surrogates, and reconstructs the high characters.  The ARK server browser treats these as separate characters.  ARKServers.net apparently errors out while processing the query response, and therefore is unable to get the name or number of players from a server with a session name such as `Hi 💩`
 
 RCON protocol
 =============
