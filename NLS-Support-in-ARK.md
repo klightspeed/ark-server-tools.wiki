@@ -3,7 +3,7 @@ GameUserSettings.ini
 
 `GameUserSettings.ini` will be written as a UCS2 file with a Byte Order Mark when characters of `\u0080` and higher need to be written to it.
 
-When it is not a UCS2 file, the ARK server will either replace those characters with questionmarks, or if they are at the end of the value it will strip those characters.
+When the config file is not an UCS2 file, the ARK server will either replace characters `\x80` to `\xFF` with questionmarks, or if they are at the end of the value it will strip those characters.
 
 Query protocol
 ==============
@@ -18,7 +18,7 @@ The ARK server appears to treat the string passed to it in the RCON packets as b
 User Interface
 ==============
 
-The MOTD entry in the Admin Manager allows any character up to `\uFFFF` to be entered.
+The MOTD entry in the Admin Manager allows any character up to `\uFFFF` to be entered.  Characters `\U00010000` and above are replaced with questionmarks on paste.
 
 The `Tab` command entry allows any character up to `\u00FF` to be entered.
 
