@@ -1,0 +1,25 @@
+GameUserSettings.ini
+====================
+
+`GameUserSettings.ini` will be written as a UCS2 file with a Byte Order Mark when characters of `\u0080` and higher need to be written to it.
+
+When it is not a UCS2 file, the ARK server will either replace those characters with questionmarks, or if they are at the end of the value it will strip those characters.
+
+Query protocol
+==============
+
+The session name is converted to utf-8, likely by the Steam library.
+
+RCON protocol
+=============
+
+The ARK server appears to treat the string passed to it in the RCON packets as being ASCII strings, and replaces characters higher than `\u0080` with questionmarks.  This applies to the password as well, and as a result passwords with non-ASCII characters are not accepted.
+
+User Interface
+==============
+
+The MOTD entry in the Admin Manager allows any character up to `\uFFFF` to be entered.
+
+The `Tab` command entry allows any character up to `\u00FF` to be entered.
+
+The font used by the broadcast window and the chat window apparently doesn't have any characters above `\u00FF` mapped.
